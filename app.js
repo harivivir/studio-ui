@@ -9691,8 +9691,10 @@ function Wq(A) {
   }, [n, i] = E.useState(() => t(A));
   return E.useEffect(() => {
     i(t(A));
-    const r = setInterval(() => i(t(A)), Lq[A] ?? ROTATE_DEFAULT);
-    return () => clearInterval(r);
+    const r = Lq[A];
+    if (!r) return;
+    const a = setInterval(() => i(t(A)), r);
+    return () => clearInterval(a);
   }, [A]), Oq[n];
 }
 function Yq({ src: A, className: e }) {
