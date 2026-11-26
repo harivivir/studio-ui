@@ -9667,7 +9667,7 @@ function Im() {
       /* @__PURE__ */ x.jsxs("section", { className: "flex flex-1 flex-col items-center justify-center gap-5 py-4 text-center", "aria-live": "polite", children: [
         /* @__PURE__ */ x.jsx("img", { src: zm[I], alt: "", className: "pixel h-[min(52vh,26rem)] w-[min(52vh,26rem)] shrink-0 object-contain" }),
         /* @__PURE__ */ x.jsxs("div", { className: "max-w-2xl", children: [
-          /* @__PURE__ */ x.jsx("p", { className: "text-xl", dir: "auto", children: t ? (m == null ? void 0 : m.text) ?? "Waiting for Instinct." : r ? "Describe the site. Instinct plans it first, then builds it." : "Pick a project or start a new one. (live edit works)" }),
+          /* @__PURE__ */ x.jsx("p", { className: "text-xl", dir: "auto", children: t ? (m == null ? void 0 : m.text) ?? "Waiting for Instinct." : r ? "Describe the site. Instinct plans it first, then builds it." : "Pick a project or start a new one." }),
           t && W && /* @__PURE__ */ x.jsx("p", { className: "mt-2 text-sm text-muted-foreground", children: "Request sent. Waiting for Instinct to pick it up." })
         ] })
       ] }),
