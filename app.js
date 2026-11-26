@@ -9645,8 +9645,8 @@ const pq = "data:image/gif;base64,R0lGODlhwAHAAYcAAAAAAEOgR+7s57m4shcYHS59Mjo9SC
   planning: xq,
   thinking: kq
 }, yi = {
-  noProject: ["cup", "magic_ai", "listening", "coding", "thinking", "planning", "documentation"],
-  // home: lively cycle
+  noProject: ["cup", "magic_ai", "listening"],
+  // home: idle-only poses, the only pool that rotates on a timer
   creating: ["listening", "magic_ai"],
   // Hassan is writing the brief
   waiting: ["listening", "cup"],
@@ -9683,19 +9683,19 @@ function wq(A) {
   const a = r == null ? void 0 : r.mood;
   return a && yi[a] ? a : yi[i] ? i : "noProject";
 }
-const Lq = { noProject: 8e3, creating: 9e3, waiting: 1e4, approve: 1e4, rest: 9e3 }, Wq = 16e3;
-function Yq(A) {
+const Lq = { noProject: 8e3 };
+function Wq(A) {
   const e = E.useRef(null), t = (r) => {
     const a = yi[r] ?? yi.noProject, o = a.filter((l) => l !== e.current), s = (o.length ? o : a)[Math.floor(Math.random() * (o.length || a.length))];
     return e.current = s, s;
   }, [n, i] = E.useState(() => t(A));
   return E.useEffect(() => {
     i(t(A));
-    const r = setInterval(() => i(t(A)), Lq[A] ?? Wq);
+    const r = setInterval(() => i(t(A)), Lq[A] ?? ROTATE_DEFAULT);
     return () => clearInterval(r);
   }, [A]), Oq[n];
 }
-function Rq({ src: A, className: e }) {
+function Yq({ src: A, className: e }) {
   const [t, n] = E.useState({ cur: A, prev: null }), i = E.useRef();
   return E.useEffect(() => (n((r) => r.cur === A ? r : { cur: A, prev: r.cur }), clearTimeout(i.current), i.current = setTimeout(() => n((r) => ({ ...r, prev: null })), 700), () => clearTimeout(i.current)), [A]), /* @__PURE__ */ j.jsxs("div", { className: `relative ${e ?? ""}`, children: [
     t.prev && /* @__PURE__ */ j.jsx("img", { src: t.prev, alt: "", className: "pixel absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-500" }, "p" + t.prev),
@@ -9709,7 +9709,7 @@ const hs = [
   { id: ["install", "gates", "fix"], label: "Checks" },
   { id: ["done"], label: "Ready" }
 ];
-function Eq() {
+function Rq() {
   const [A, e] = E.useState([]), [t, n] = E.useState(""), [i, r] = E.useState(!1), [a, o] = E.useState(""), [s, l] = E.useState(""), [q, p] = E.useState(null), [c, z] = E.useState(null), [y, f] = E.useState("projects"), [K, d] = E.useState(!1), [u, m] = E.useState("");
   E.useEffect(() => {
     Wn.list().then(e);
@@ -9746,7 +9746,7 @@ function Eq() {
     } finally {
       d(!1);
     }
-  }, g = (q == null ? void 0 : q.stage) ?? "idle", M = hs.findIndex((x) => x.id.includes(g)), J = c && q && c.createdAt > (q.updatedAt ?? "") && g !== "done", k = Yq(wq({ project: !!t, creating: i, waiting: !!J, stage: g, status: q }));
+  }, g = (q == null ? void 0 : q.stage) ?? "idle", M = hs.findIndex((x) => x.id.includes(g)), J = c && q && c.createdAt > (q.updatedAt ?? "") && g !== "done", k = Wq(wq({ project: !!t, creating: i, waiting: !!J, stage: g, status: q }));
   return /* @__PURE__ */ j.jsxs("div", { className: "flex h-full", children: [
     /* @__PURE__ */ j.jsxs("aside", { className: "flex w-60 shrink-0 flex-col gap-3 border-r border-border bg-card p-4", children: [
       /* @__PURE__ */ j.jsx("img", { src: "/brand/dopacode-studio-logo-pixel-studio.png", alt: "DOPACODE STUDIO", className: "pixel w-full rounded-md" }),
@@ -9776,7 +9776,7 @@ function Eq() {
         ] }, x.label);
       }) }),
       /* @__PURE__ */ j.jsxs("section", { className: "flex flex-1 flex-col items-center justify-center gap-5 py-4 text-center", "aria-live": "polite", children: [
-        /* @__PURE__ */ j.jsx(Rq, { src: k, className: "pixel h-[min(52vh,26rem)] w-[min(52vh,26rem)] shrink-0 object-contain" }),
+        /* @__PURE__ */ j.jsx(Yq, { src: k, className: "pixel h-[min(52vh,26rem)] w-[min(52vh,26rem)] shrink-0 object-contain" }),
         /* @__PURE__ */ j.jsxs("div", { className: "max-w-2xl", children: [
           /* @__PURE__ */ j.jsx("p", { className: "text-xl", dir: "auto", children: t ? (q == null ? void 0 : q.text) ?? "Waiting for Instinct." : i ? "Describe the site. Instinct plans it first, then builds it." : "Pick a project or start a new one." }),
           t && J && /* @__PURE__ */ j.jsx("p", { className: "mt-2 text-sm text-muted-foreground", children: "Request sent. Waiting for Instinct to pick it up." })
@@ -9799,5 +9799,5 @@ function Eq() {
   ] });
 }
 dr.createRoot(document.getElementById("root")).render(
-  /* @__PURE__ */ j.jsx(td.StrictMode, { children: /* @__PURE__ */ j.jsx(Eq, {}) })
+  /* @__PURE__ */ j.jsx(td.StrictMode, { children: /* @__PURE__ */ j.jsx(Rq, {}) })
 );
